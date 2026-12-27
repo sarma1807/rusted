@@ -1,0 +1,16 @@
+[package]
+name = "editor-syntax"
+description = "Data-driven syntax highlighting. Must never depend on GTK."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+memchr = "2.8"
+regex-automata = { version = "0.4", default-features = false, features = ["std", "syntax", "perf", "meta", "nfa-pikevm", "nfa-backtrack", "hybrid", "dfa-onepass"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1.2"

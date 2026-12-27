@@ -1,0 +1,11 @@
+name = "TypeScript"
+extensions = ["ts", "tsx", "mts", "cts"]
+interpreters = ["deno", "ts-node", "tsx"]
+comment = "//"
+base = "javascript"
+
+[words]
+keyword = """
+abstract asserts declare enum implements infer interface is keyof module namespace out override private protected
+public readonly satisfies type unique"""
+type = "any bigint boolean never number object string symbol unknown Partial Record Pick Omit Readonly Required"

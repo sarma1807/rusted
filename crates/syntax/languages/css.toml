@@ -1,0 +1,62 @@
+name = "CSS"
+extensions = ["css", "scss", "less"]
+ignore_case = true
+
+[contexts.main]
+rules = [
+    { include = "comments" },
+    { match = '@[\w-]+', style = "keyword" },
+    { match = '\{', push = "block" },
+    { match = '\}', pop = true },
+    { include = "strings" },
+    { match = '[.#][A-Za-z_][\w-]*', style = "attribute" },
+    { match = '::?[\w-]+', style = "function" },
+    { match = '\$[\w-]+', style = "attribute" },
+    { match = '\b\d[\w.%]*', style = "number" },
+    { match = '[A-Za-z][\w-]*', style = "tag" },
+    { match = '[>+~*=|^$]+', style = "operator" },
+]
+
+[contexts.block]
+rules = [
+    { include = "comments" },
+    { match = '\{', push = "block" },
+    { match = '\}', pop = true },
+    { match = '(--[\w-]+|\$[\w-]+|[a-z-]+)\s*:(?:\s|$|[^:a-z])', groups = ["type"] },
+    { match = '([a-z-]+):[^{]*;', groups = ["type"] },
+    { match = ':\s', style = "operator", push = "value" },
+    { match = ':$', style = "operator", push = "value" },
+    { match = ':([^:a-z])', style = "operator", push = "value" },
+    { include = "main" },
+]
+
+[contexts.value]
+rules = [
+    { match = ';', pop = true },
+    { match = '()\}', groups = ["text"], pop = true },
+    { include = "comments" },
+    { include = "strings" },
+    { match = '!\s*important\b', style = "keyword" },
+    { match = '#[0-9a-f]{3,8}\b', style = "number" },
+    { match = '[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:%|[a-z]+)?', style = "number" },
+    { match = '(url)\(([^)"]*)\)?', groups = ["function", "string"] },
+    { match = '([a-z-]+)\(', groups = ["function"] },
+    { match = '(?:--|\$|@)[\w-]+', style = "attribute" },
+    { match = '[a-z][\w-]*', style = "constant" },
+]
+
+[contexts.comments]
+rules = [
+    { match = '/\*', style = "comment", push = "comment" },
+    { match = '(?:^|\s)//.*', style = "comment" },
+]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '\*/', pop = true }]
+
+[contexts.strings]
+rules = [
+    { match = '"(?:\\.|[^"\\])*"?', style = "string" },
+    { match = '''\'(?:\\.|[^'\\])*'?''', style = "string" },
+]

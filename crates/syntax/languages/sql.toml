@@ -1,0 +1,50 @@
+# Also used for CQL, the similar language of Cassandra.
+name = "SQL"
+extensions = ["sql", "ddl", "dml", "psql", "pgsql", "cql"]
+comment = "--"
+ignore_case = true
+
+[words]
+keyword = """
+add all alter analyze and any as asc begin between by cascade case check collate column commit constraint create
+cross current database declare default delete desc distinct do drop else elsif end escape except execute exists
+explain fetch first following for foreign from full function grant group having if ignore ilike in index inner
+insert instead intersect into is join key language last lateral left like limit loop materialized merge natural
+next not nulls of offset on only or order outer over partition preceding primary procedure recursive references
+release rename replace returning returns return revoke right rollback row rows savepoint schema select set table
+temporary temp then to transaction trigger truncate union unique update using vacuum values view when where while
+window with without
+allow clustering filtering keyspace ttl unlogged writetime"""
+type = """
+array bigint bigserial binary bit blob bool boolean bytea char character clob date datetime decimal double enum
+float int integer interval json jsonb money nchar numeric nvarchar precision real serial smallint text time
+timestamp timestamptz tinyint uuid varbinary varchar varchar2 number xml
+frozen inet timeuuid varint"""
+constant = "true false null unknown current_date current_time current_timestamp current_user"
+
+[contexts.main]
+rules = [
+    { match = '--.*', style = "comment" },
+    { match = '//.*', style = "comment" }, # CQL
+    { match = '/\*', style = "comment", push = "comment" },
+    { match = "[enbx]?'", style = "string", push = "string" },
+    { match = '"(?:""|[^"])*"?|`[^`]*`?', style = "attribute" },
+    { match = '(\$\w*\$)', style = "string", push = "dollar-string" },
+    { match = '\b\d+(?:\.\d+)?(?:e[-+]?\d+)?', style = "number" },
+    { match = '([a-z_]\w*)\s*\(', groups = ["function"], words = true },
+    { match = '[a-z_]\w*', words = true },
+    { match = '[@:$][\w]+', style = "attribute" },
+    { match = '[-+*/%=<>!|&^~:]+', style = "operator" },
+]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '\*/', pop = true }]
+
+[contexts.string]
+style = "string"
+rules = [{ match = "''", style = "escape" }, { match = "'", pop = true }]
+
+[contexts.dollar-string]
+style = "string"
+close = "%"

@@ -1,0 +1,61 @@
+name = "XML"
+extensions = ["xml", "xsd", "xsl", "xslt", "svg", "rss", "atom", "plist", "ui", "glade", "gresource", "csproj", "vcxproj", "props", "targets", "pom", "kml", "gpx", "wsdl", "xhtml"]
+starts_with = ["<?xml"]
+
+[contexts.main]
+rules = [
+    { match = '<!--', style = "comment", push = "comment" },
+    { match = '<!\[CDATA\[', style = "preprocessor", push = "cdata" },
+    { match = '<\?', style = "preprocessor", push = "instruction" },
+    { match = '<!', style = "preprocessor", push = "declaration" },
+    { match = '</?[A-Za-z_:\x80-\xff][\w:.\x80-\xff-]*', style = "tag", push = "tag" },
+    { include = "entities" },
+]
+
+[contexts.entities]
+rules = [{ match = '&(?:#\d+|#[xX][0-9a-fA-F]+|\w+);', style = "escape" }]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '-->', pop = true }]
+
+[contexts.cdata]
+style = "string"
+rules = [{ match = '\]\]>', style = "preprocessor", pop = true }]
+
+[contexts.instruction]
+style = "preprocessor"
+rules = [{ match = '\?>', pop = true }, { include = "strings" }]
+
+[contexts.declaration]
+style = "preprocessor"
+rules = [
+    { match = '>', pop = true },
+    { match = '\[', push = "subset" },
+    { include = "strings" },
+]
+
+[contexts.subset]
+rules = [{ match = '\]', style = "preprocessor", pop = true }, { include = "main" }]
+
+[contexts.tag]
+rules = [
+    { match = '/?>', style = "tag", pop = true },
+    { match = '[\w:.@#\x80-\xff-]+', style = "attribute" },
+    { match = '=', style = "operator" },
+    { include = "strings" },
+]
+
+[contexts.strings]
+rules = [
+    { match = '"', style = "string", push = "string-d" },
+    { match = "'", style = "string", push = "string-s" },
+]
+
+[contexts.string-d]
+style = "string"
+rules = [{ match = '"', pop = true }, { include = "entities" }]
+
+[contexts.string-s]
+style = "string"
+rules = [{ match = "'", pop = true }, { include = "entities" }]

@@ -1,0 +1,21 @@
+name = "Properties"
+extensions = ["ini", "conf", "cfg", "cnf", "properties", "desktop", "service", "socket", "timer", "mount", "repo", "env"]
+files = [".gitconfig", ".editorconfig", ".npmrc", ".env", "hosts", "fstab"]
+comment = "#"
+
+[words]
+constant = "true false yes no on off none True False Yes No On Off None"
+
+[contexts.main]
+rules = [
+    { match = '^\s*[#;!].*', style = "comment" },
+    { match = '^\s*\[[^\]]*\]?', style = "heading" },
+    { match = '^\s*(?:export\s+)?([^\s=:]+(?:\s+[^\s=:]+)*)\s*[=:]', groups = ["type"] },
+    { match = '\s[#;]\s.*', style = "comment" },
+    { match = '"(?:\\.|[^"\\])*"?', style = "string" },
+    { match = '''\'[^']*'?''', style = "string" },
+    { match = '\$\{[^}]*\}|\$\w+|%\w%?', style = "attribute" },
+    { match = '\b\d+(?:\.\d+)*\b', style = "number" },
+    { match = '[A-Za-z_][\w-]*', words = true },
+    { match = '=', style = "operator" },
+]

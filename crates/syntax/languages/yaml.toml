@@ -1,0 +1,34 @@
+name = "YAML"
+extensions = ["yaml", "yml"]
+files = [".clang-format", ".clang-tidy"]
+starts_with = ["%yaml", "---"]
+comment = "#"
+
+[words]
+constant = "true false null yes no on off True False Null Yes No On Off TRUE FALSE NULL ~"
+
+[contexts.main]
+rules = [
+    { match = '(?:^|\s)(#.*)', groups = ["comment"], style = "text" },
+    { match = '^(?:---|\.\.\.)(?:\s|$)', style = "preprocessor" },
+    { match = '^%.*', style = "preprocessor" },
+    { match = '''^\s*(?:-\s+)*("(?:\\.|[^"\\])*"|'[^']*'|[^\s#:"'{}\[\],&*!|>%@`-][^#:]*(?:[:#][^\s#:][^#:]*)*|-[^\s#:][^#:]*)\s*:(?:\s|$)''', groups = ["type"] },
+    { match = '^\s*-(?:\s|$)', style = "operator" },
+    { match = '''([\w.-]+)\s*:(?:\s|$)''', groups = ["type"] },
+    { match = '"', style = "string", push = "string-d" },
+    { match = "'", style = "string", push = "string-s" },
+    { match = '[&*][\w.-]+', style = "attribute" },
+    { match = '!+[\w./:-]*', style = "preprocessor" },
+    { match = '[|>][-+\d]*\s*$', style = "operator" },
+    { match = '(-?(?:0x[0-9a-fA-F]+|\d[\d_]*(?:\.\d+)?(?:[eE][-+]?\d+)?))(?:[\s,\]}]|$)', groups = ["number"] },
+    { match = '[\w~][^\s,\]\[{}]*', words = true },
+    { match = '[:,\[\]{}?]', style = "operator" },
+]
+
+[contexts.string-d]
+style = "string"
+rules = [{ match = '"', pop = true }, { match = '\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.|$)', style = "escape" }]
+
+[contexts.string-s]
+style = "string"
+rules = [{ match = "''", style = "escape" }, { match = "'", pop = true }]

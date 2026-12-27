@@ -1,0 +1,68 @@
+name = "Rust"
+extensions = ["rs"]
+comment = "//"
+
+[words]
+keyword = """
+as async await break const continue crate dyn else enum extern fn for gen if impl in let loop match mod move
+mut pub ref return self static struct super trait type union unsafe use where while yield macro_rules"""
+type = """
+bool char f32 f64 i8 i16 i32 i64 i128 isize str u8 u16 u32 u64 u128 usize Self Box Option Result String Vec
+Rc Arc Cell RefCell HashMap HashSet BTreeMap BTreeSet"""
+constant = "true false None Some Ok Err"
+
+[contexts.main]
+rules = [
+    { include = "comments" },
+    { match = '#!?\[', style = "preprocessor", push = "attribute" },
+    { include = "literals" },
+    { match = '\b(fn)\s+(\w+)', groups = ["keyword", "function"] },
+    { match = '\b([a-z_]\w*!)\s*[(\[{]', groups = ["function"] },
+    { match = '\b(macro_rules)(!)', groups = ["keyword", "keyword"] },
+    { match = '([a-z_]\w*)\s*(?:::<[^>]*>)?\(', groups = ["function"], words = true },
+    { match = '\b[A-Z][A-Z0-9_]+\b', style = "constant" },
+    { match = '\b[A-Z]\w*', style = "type", words = true },
+    { match = '[A-Za-z_]\w*', words = true },
+    { match = '[-+*/%=<>!&|^?:@]+', style = "operator" },
+]
+
+[contexts.comments]
+rules = [
+    { match = '//.*', style = "comment" },
+    { match = '/\*', style = "comment", push = "comment" },
+]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '/\*', push = "comment" }, { match = '\*/', pop = true }]
+
+[contexts.literals]
+rules = [
+    { match = '\b[bc]?r(#*)"', style = "string", push = "raw-string" },
+    { match = '(?:\b[bc])?"', style = "string", push = "string" },
+    { match = '''(?:\bb)?'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}|.)|[^\\'\x80-\xff]|[\x80-\xff]{2,4})\'''', style = "string" },
+    { match = '''\'[a-z_]\w*''', style = "attribute" },
+    { match = '\b0[xob][0-9a-fA-F_]+(?:[iu]\w+)?|\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][-+]?[\d_]+)?(?:[iuf]\w+)?', style = "number" },
+]
+
+[contexts.string]
+style = "string"
+rules = [
+    { match = '"', pop = true },
+    { match = '\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}|.|$)', style = "escape" },
+    { match = '\{\{|\}\}', style = "string" },
+    { match = '\{[\w.:$?#<>^+*-]*\}', style = "escape" },
+]
+
+[contexts.raw-string]
+style = "string"
+close = '"%'
+
+[contexts.attribute]
+style = "preprocessor"
+rules = [
+    { match = '\[', push = "attribute" },
+    { match = '\]', pop = true },
+    { include = "comments" },
+    { include = "literals" },
+]

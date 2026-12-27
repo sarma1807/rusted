@@ -1,0 +1,64 @@
+name = "JavaScript"
+extensions = ["js", "mjs", "cjs", "jsx"]
+interpreters = ["node", "nodejs", "bun"]
+comment = "//"
+
+[words]
+keyword = """
+as async await break case catch class const continue debugger default delete do else export extends finally for
+from function get if import in instanceof let new of return set static super switch this throw try typeof var
+void while with yield"""
+constant = "true false null undefined NaN Infinity globalThis"
+type = "Array Boolean Date Error Function Map Math Number Object Promise Proxy RegExp Set String Symbol WeakMap JSON"
+
+[contexts.main]
+rules = [
+    { match = '^#!.*', style = "comment" },
+    { match = '//.*', style = "comment" },
+    { match = '/\*', style = "comment", push = "comment" },
+    { match = '(?:^|[=(,:;!&|?\[+\-*%~^<>]|\b(?:return|typeof|case|in|of|do|else)\b)\s*(/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/*\\\[])(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\\[])*/[a-z]*)', groups = ["escape"] },
+    { match = '"', style = "string", push = "string-d" },
+    { match = "'", style = "string", push = "string-s" },
+    { match = '`', style = "string", push = "template" },
+    { match = '\b0[xXoObB][0-9a-fA-F_]+n?|(?:\b\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][-+]?[\d_]+)?n?', style = "number" },
+    { match = '\b(function\b\s*\*?)\s*([\w$]+)', groups = ["keyword", "function"] },
+    { match = '\b(class|interface|enum|namespace)\s+([\w$]+)', groups = ["keyword", "type"] },
+    { match = '@[\w$.]+', style = "preprocessor" },
+    { match = '</?([A-Za-z][\w.:-]*)\b(?:\s+[\w:-]+=|\s*/?>)', groups = ["tag"] },
+    { match = '([A-Za-z_$\x80-\xff][\w$\x80-\xff]*)\s*\(', groups = ["function"], words = true },
+    { match = '[A-Za-z_$\x80-\xff][\w$\x80-\xff]*', words = true },
+    { match = '=>|[-+*/%=<>!&|^~?:]+', style = "operator" },
+    { match = '\{', push = "braces" },
+    { match = '\}', pop = true },
+]
+
+[contexts.braces]
+rules = [{ include = "main" }]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '\*/', pop = true }]
+
+[contexts.escapes]
+rules = [{ match = '\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|u\{[0-9a-fA-F]+\}|.|$)', style = "escape" }]
+
+[contexts.string-d]
+style = "string"
+one_line = true
+rules = [{ match = '"', pop = true }, { include = "escapes" }]
+
+[contexts.string-s]
+style = "string"
+one_line = true
+rules = [{ match = "'", pop = true }, { include = "escapes" }]
+
+[contexts.template]
+style = "string"
+rules = [
+    { match = '`', pop = true },
+    { include = "escapes" },
+    { match = '\$\{', style = "operator", push = "expression" },
+]
+
+[contexts.expression]
+rules = [{ match = '\}', style = "operator", pop = true }, { include = "main" }]

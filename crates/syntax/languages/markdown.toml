@@ -1,0 +1,28 @@
+name = "Markdown"
+extensions = ["md", "markdown", "mkd", "mdx"]
+
+[contexts.main]
+rules = [
+    { match = '^\s*(```+|~~~+)', style = "string", push = "code" },
+    { match = '^\s{0,3}#{1,6}(?:\s.*|$)', style = "heading" },
+    { match = '^\s{0,3}(?:=+|-{2,})\s*$', style = "heading" },
+    { match = '^\s*>+', style = "comment" },
+    { match = '^\s*(?:[-*+]|\d+[.)])\s', style = "operator" },
+    { match = '<!--', style = "comment", push = "comment" },
+    { match = '``[^`].*?``|`[^`]+`', style = "string" },
+    { match = '\\[!-/:-@\[-`{-~]', style = "escape" },
+    { match = '(!?\[[^\]]*\])(\([^)]*\)|\[[^\]]*\])', groups = ["text", "link"] },
+    { match = '<?https?://[^\s<>)]+>?', style = "link" },
+    { match = '\*\*[^*\s](?:[^*]|\*[^*])*\*\*|\b__[^_\s][^_]*__\b', style = "emphasis" },
+    { match = '\*[^*\s][^*]*\*|\b_[^_\s][^_]*_\b', style = "emphasis" },
+    { match = '</?[A-Za-z][^>]*>?', style = "tag" },
+]
+
+[contexts.code]
+style = "string"
+close = "%"
+close_line = true
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '-->', pop = true }]

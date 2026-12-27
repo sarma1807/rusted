@@ -1,0 +1,26 @@
+name = "JSON"
+extensions = ["json", "jsonc", "json5", "geojson", "webmanifest", "ipynb", "jsonl", "ndjson"]
+files = [".prettierrc", ".eslintrc", ".babelrc", "composer.lock"]
+comment = "//"
+
+[words]
+constant = "true false null"
+
+[contexts.main]
+rules = [
+    { match = '("(?:\\.|[^"\\])*")\s*:', groups = ["attribute"] },
+    { match = '"', style = "string", push = "string" },
+    { match = '-?\b\d+(?:\.\d+)?(?:[eE][-+]?\d+)?', style = "number" },
+    { match = '[A-Za-z_$][\w$]*', words = true },
+    { match = '//.*', style = "comment" },
+    { match = '/\*', style = "comment", push = "comment" },
+]
+
+[contexts.string]
+style = "string"
+one_line = true
+rules = [{ match = '"', pop = true }, { match = '\\(?:u[0-9a-fA-F]{4}|.)', style = "escape" }]
+
+[contexts.comment]
+style = "comment"
+rules = [{ match = '\*/', pop = true }]

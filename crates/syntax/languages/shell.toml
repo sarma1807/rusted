@@ -1,0 +1,108 @@
+name = "Shell"
+extensions = ["sh", "bash", "zsh", "ksh", "bats", "ebuild"]
+files = [".bashrc", ".bash_profile", ".bash_aliases", ".profile", ".zshrc", ".zprofile", ".zshenv", "PKGBUILD", ".envrc"]
+interpreters = ["sh", "bash", "zsh", "ksh", "dash", "ash"]
+comment = "#"
+
+[words]
+keyword = """
+if then else elif fi case esac for select while until do done in function time coproc return exit break continue
+local declare typeset readonly export unset"""
+function = """
+alias bg bind builtin cd command echo eval exec false fg getopts hash jobs kill let popd printf pushd pwd read
+set shift shopt source test trap true type ulimit umask unalias wait"""
+
+[contexts.main]
+rules = [
+    { include = "expansions" },
+    { match = '(?:^|[\s;&|()])(#.*)', groups = ["comment"], style = "text" },
+    { match = '''<<<''', style = "operator" },
+    { match = '''<<-?\s*'(\w+)\'''', style = "operator", push = "plain-heredoc", next_line = true },
+    { match = '''<<-?\s*["\\]?(\w+)"?''', style = "operator", push = "heredoc", next_line = true },
+    { match = '"', style = "string", push = "string" },
+    { match = '''\$\'''', style = "string", push = "ansi-string" },
+    { match = "'", style = "string", push = "raw-string" },
+    { match = '\\(?:.|$)', style = "escape" },
+    { match = '^\s*([\w-]+)\s*\(\s*\)', groups = ["function"] },
+    { match = '\b(function)\s+([\w-]+)', groups = ["keyword", "function"] },
+    { match = '\b([A-Za-z_]\w*)(?:\[[^\]]*\])?\+?=', groups = ["attribute"] },
+    { match = '(?:^|\s)(--?[A-Za-z][\w-]*)', groups = ["attribute"], style = "text" },
+    { match = '\b\d+\b', style = "number" },
+    { match = '[\w./-]+', words = true },
+    { match = '\[\[?|\]\]?|[|&;<>=!]+', style = "operator" },
+]
+
+[contexts.expansions]
+rules = [
+    { match = '\$\(\(', style = "operator", push = "arithmetic" },
+    { match = '\$\(', style = "operator", push = "command" },
+    { match = '`', style = "operator", push = "backticks" },
+    { match = '\$\{', style = "attribute", push = "parameter" },
+    { match = '\$(?:\w+|[@*#?$!-])', style = "attribute" },
+]
+
+[contexts.arithmetic]
+rules = [
+    { match = '\)\)', style = "operator", pop = true },
+    { include = "expansions" },
+    { match = '\(', push = "group" },
+    { match = '\b(?:0[xX][0-9a-fA-F]+|\d+)', style = "number" },
+    { match = '[-+*/%<>=!&|^~?:,]+', style = "operator" },
+]
+
+[contexts.group]
+rules = [{ match = '\)', pop = true }, { include = "arithmetic" }]
+
+[contexts.command]
+rules = [
+    { match = '\)', style = "operator", pop = true },
+    { match = '\(', push = "subshell" },
+    { include = "main" },
+]
+
+[contexts.subshell]
+rules = [{ match = '\)', pop = true }, { match = '\(', push = "subshell" }, { include = "main" }]
+
+[contexts.backticks]
+rules = [
+    { match = '`', style = "operator", pop = true },
+    { match = '"[^"`]*"?', style = "string" },
+    { match = '''\'[^'`]*'?''', style = "string" },
+    { match = '\$\w+', style = "attribute" },
+]
+
+[contexts.parameter]
+style = "attribute"
+rules = [
+    { match = '\}', pop = true },
+    { match = '\\.', style = "escape" },
+    { match = '"', style = "string", push = "string" },
+    { include = "expansions" },
+]
+
+[contexts.string]
+style = "string"
+rules = [
+    { match = '"', pop = true },
+    { match = '\\(?:["\\$`]|$)', style = "escape" },
+    { include = "expansions" },
+]
+
+[contexts.raw-string]
+style = "string"
+rules = [{ match = "'", pop = true }]
+
+[contexts.ansi-string]
+style = "string"
+rules = [{ match = "'", pop = true }, { match = '\\.', style = "escape" }]
+
+[contexts.heredoc]
+style = "string"
+close = "%"
+close_line = true
+rules = [{ match = '\\[$`\\]', style = "escape" }, { include = "expansions" }]
+
+[contexts.plain-heredoc]
+style = "string"
+close = "%"
+close_line = true

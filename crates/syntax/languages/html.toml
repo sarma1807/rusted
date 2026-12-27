@@ -1,0 +1,46 @@
+name = "HTML"
+extensions = ["html", "htm", "vue", "svelte"]
+starts_with = ["<!doctype html", "<html"]
+ignore_case = true
+base = "xml"
+
+[contexts.main]
+rules = [
+    { match = '<!--', style = "comment", push = "comment" },
+    { match = '<!', style = "preprocessor", push = "declaration" },
+    { match = '<script\b', style = "tag", push = "script-tag" },
+    { match = '<style\b', style = "tag", push = "style-tag" },
+    { match = '</?[a-z][\w:.-]*', style = "tag", push = "tag" },
+    { include = "entities" },
+]
+
+[contexts.tag]
+rules = [
+    { match = '/?>', style = "tag", pop = true },
+    { match = """=\\s*([^\\s\"'>=<`]+)""", groups = ["string"], style = "operator" },
+    { match = '[\w:.@#-]+', style = "attribute" },
+    { match = '=', style = "operator" },
+    { include = "strings" },
+]
+
+[contexts.script-tag]
+rules = [
+    { match = '/>', style = "tag", pop = true },
+    { match = '>', style = "tag", pop = true, push = "script" },
+    { include = "tag" },
+]
+
+[contexts.style-tag]
+rules = [
+    { match = '/>', style = "tag", pop = true },
+    { match = '>', style = "tag", pop = true, push = "style" },
+    { include = "tag" },
+]
+
+[contexts.script]
+until = '</script\b'
+embed = "javascript"
+
+[contexts.style]
+until = '</style\b'
+embed = "css"
