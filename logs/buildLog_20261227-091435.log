@@ -1,0 +1,767 @@
+Build started:  Sunday, 27 December 2026, 09:14:35 EST
+
+== Development packages
+All development packages are installed.
+Rust 1.97.1 is recent enough (needed: 1.92).
+Containers work for this user.
+
+== Clean
+
+== Formatting and common mistakes
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling target-lexicon v0.13.5
+   Compiling heck v0.5.0
+   Compiling smallvec v1.16.7
+   Compiling serde_spanned v1.1.3
+   Compiling version-compare v0.2.2
+   Compiling pkg-config v0.3.34
+   Compiling system-deps v9.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.192
+    Checking memchr v2.8.4
+    Checking bitflags v2.13.2
+   Compiling serde_core v1.0.230
+    Checking futures-core v0.3.34
+    Checking futures-task v0.3.34
+   Compiling serde v1.0.230
+    Checking slab v0.4.12
+    Checking pin-project-lite v0.2.19
+    Checking scopeguard v1.2.0
+    Checking cfg-if v1.0.5
+    Checking futures-channel v0.3.34
+   Compiling siphasher v1.0.5
+   Compiling fastrand v2.5.0
+   Compiling parking_lot_core v0.9.12
+   Compiling phf_shared v0.14.0
+    Checking lock_api v0.4.14
+    Checking new_debug_unreachable v1.0.6
+    Checking futures-io v0.3.34
+    Checking aho-corasick v1.1.5
+   Compiling hashbrown v0.17.2
+    Checking precomputed-hash v0.1.1
+   Compiling autocfg v1.5.2
+   Compiling equivalent v1.0.3
+    Checking regex-syntax v0.8.12
+   Compiling phf_generator v0.14.0
+   Compiling rustversion v1.0.23
+   Compiling cfg-expr v0.20.11
+   Compiling phf_codegen v0.14.0
+    Checking phf v0.14.0
+   Compiling memoffset v0.9.1
+   Compiling syn v3.0.10
+   Compiling string_cache_codegen v0.11.2
+   Compiling indexmap v2.15.0
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling rustix v1.1.7
+    Checking tendril v0.5.1
+    Checking linux-raw-sys v0.12.1
+   Compiling web_atoms v0.3.0
+    Checking log v0.4.35
+   Compiling toml v1.2.3+spec-1.1.0
+    Checking toml_writer v1.2.0+spec-1.1.0
+    Checking parking_lot v0.12.5
+    Checking field-offset v0.3.7
+    Checking simdutf8 v0.1.5
+   Compiling pulldown-cmark v0.13.6
+    Checking core_detect v1.0.0
+   Compiling encoding_rs v0.8.44
+   Compiling toml_edit v0.25.22+spec-1.1.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling system-deps v7.0.8
+    Checking unicase v2.10.0
+    Checking pulldown-cmark-escape v0.11.0
+    Checking unicode-width v0.2.3
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+    Checking regex-automata v0.4.19
+   Compiling libadwaita-sys v0.9.2
+   Compiling proc-macro-crate v3.5.0
+   Compiling glib-sys v0.22.11
+   Compiling gobject-sys v0.22.9
+   Compiling gio-sys v0.22.11
+   Compiling pango-sys v0.22.11
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling cairo-sys-rs v0.22.9
+   Compiling graphene-sys v0.22.9
+   Compiling gdk4-sys v0.11.5
+   Compiling gsk4-sys v0.11.5
+   Compiling gtk4-sys v0.11.5
+   Compiling glib-unix-sys v0.22.9
+   Compiling futures-macro v0.3.34
+   Compiling serde_derive v1.0.230
+   Compiling glib-macros v0.22.11
+   Compiling gtk4-macros v0.11.5
+    Checking regex v1.13.2
+    Checking bstr v1.14.0
+    Checking futures-util v0.3.34
+    Checking futures-executor v0.3.34
+    Checking glib v0.22.11
+    Checking string_cache v0.11.0
+    Checking editor-core v0.0.0 (/home/oramad/claude_projects/rusted/crates/core)
+    Checking editor-syntax v0.0.0 (/home/oramad/claude_projects/rusted/crates/syntax)
+    Checking markup5ever v0.40.0
+    Checking xml5ever v0.40.0
+    Checking html5ever v0.40.1
+    Checking markup5ever_rcdom v0.40.1+unofficial
+    Checking editor-markup v0.0.0 (/home/oramad/claude_projects/rusted/crates/markup)
+    Checking gio v0.22.11
+    Checking cairo-rs v0.22.11
+    Checking graphene-rs v0.22.8
+    Checking glib-unix v0.22.8
+    Checking pango v0.22.9
+    Checking gdk-pixbuf v0.22.11
+    Checking gdk4 v0.11.5
+    Checking gsk4 v0.11.5
+    Checking gtk4 v0.11.5
+    Checking libadwaita v0.9.2
+    Checking riskcheck v0.0.0 (/home/oramad/claude_projects/rusted/crates/riskcheck)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 34.98s
+
+== Unit tests
+   Compiling memchr v2.8.4
+   Compiling smallvec v1.16.7
+   Compiling bitflags v2.13.2
+   Compiling cfg-if v1.0.5
+   Compiling scopeguard v1.2.0
+   Compiling futures-core v0.3.34
+   Compiling libc v0.2.192
+   Compiling serde_core v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling siphasher v1.0.5
+   Compiling regex-syntax v0.8.12
+   Compiling lock_api v0.4.14
+   Compiling new_debug_unreachable v1.0.6
+   Compiling precomputed-hash v0.1.1
+   Compiling futures-channel v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling phf_shared v0.14.0
+   Compiling winnow v1.0.5
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling futures-io v0.3.34
+   Compiling tendril v0.5.1
+   Compiling log v0.4.35
+   Compiling phf v0.14.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling aho-corasick v1.1.5
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling core_detect v1.0.0
+   Compiling simdutf8 v0.1.5
+   Compiling memoffset v0.9.1
+   Compiling unicase v2.10.0
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling unicode-width v0.2.3
+   Compiling encoding_rs v0.8.44
+   Compiling rustix v1.1.7
+   Compiling pulldown-cmark v0.13.6
+   Compiling field-offset v0.3.7
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+   Compiling glib-sys v0.22.11
+   Compiling parking_lot_core v0.9.12
+   Compiling gobject-sys v0.22.9
+   Compiling cairo-sys-rs v0.22.9
+   Compiling gio-sys v0.22.11
+   Compiling pango-sys v0.22.11
+   Compiling futures-executor v0.3.34
+   Compiling serde v1.0.230
+   Compiling glib v0.22.11
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling regex-automata v0.4.19
+   Compiling parking_lot v0.12.5
+   Compiling gdk4-sys v0.11.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling string_cache v0.11.0
+   Compiling serde_spanned v1.1.3
+   Compiling graphene-sys v0.22.9
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling web_atoms v0.3.0
+   Compiling gsk4-sys v0.11.5
+   Compiling gtk4-sys v0.11.5
+   Compiling markup5ever v0.40.0
+   Compiling xml5ever v0.40.0
+   Compiling html5ever v0.40.1
+   Compiling glib-unix-sys v0.22.9
+   Compiling libadwaita-sys v0.9.2
+   Compiling bstr v1.14.0
+   Compiling regex v1.13.2
+   Compiling markup5ever_rcdom v0.40.1+unofficial
+   Compiling editor-core v0.0.0 (/home/oramad/claude_projects/rusted/crates/core)
+   Compiling editor-markup v0.0.0 (/home/oramad/claude_projects/rusted/crates/markup)
+   Compiling editor-syntax v0.0.0 (/home/oramad/claude_projects/rusted/crates/syntax)
+   Compiling gio v0.22.11
+   Compiling cairo-rs v0.22.11
+   Compiling graphene-rs v0.22.8
+   Compiling glib-unix v0.22.8
+   Compiling gdk-pixbuf v0.22.11
+   Compiling pango v0.22.9
+   Compiling gdk4 v0.11.5
+   Compiling gsk4 v0.11.5
+   Compiling gtk4 v0.11.5
+   Compiling libadwaita v0.9.2
+   Compiling riskcheck v0.0.0 (/home/oramad/claude_projects/rusted/crates/riskcheck)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 01s
+     Running unittests src/main.rs (target/debug/deps/editor_app-05e88faeef97a94c)
+
+running 8 tests
+test menu::tests::every_command_is_in_the_menu_once ... ok
+test menu_entry::tests::special_characters_are_escaped ... ok
+test properties::tests::numbers_and_times_are_readable ... ok
+test split::tests::a_hidden_file_replaces_a_closed_one ... ok
+test menu_entry::tests::the_menu_starts_the_script_if_there_is_one ... ok
+test split::tests::starts_with_the_current_file_and_its_neighbours ... ok
+test split::tests::a_hidden_file_takes_the_active_column ... ok
+test palette::tests::all_text_is_readable ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/editor_core-4dff6ba2ea5e4e44)
+
+running 51 tests
+test diff::tests::finds_changed_extra_and_missing_lines ... ok
+test diff::tests::line_endings_do_not_count ... ok
+test diff::tests::places_match_around_a_hunk ... ok
+test diff::tests::similar_lines_belong_together ... ok
+test diff::tests::whole_characters_are_marked ... ok
+test encoding::tests::detection ... ok
+test cells::tests::invalid_utf8_advances ... ok
+test cells::tests::tabs_wide_and_combined_characters ... ok
+test commands::tests::ids_and_default_shortcuts_are_unique ... ok
+test hidden::tests::hidden_characters_are_found_and_ordinary_text_is_not ... ok
+test encoding::tests::missing_characters_are_an_error_not_a_question_mark ... ok
+test ops::tests::block_paste_adds_lines_when_needed ... ok
+test ops::tests::brackets_match_both_ways ... ok
+test ops::tests::column_edits_split_tabs ... ok
+test ops::tests::column_insert_numbers_and_strings ... ok
+test ops::tests::column_typing_deleting_and_short_lines ... ok
+test ops::tests::overwriting_is_one_undo_step ... ok
+test ops::tests::line_operations ... ok
+test ops::tests::overwriting_replaces_characters_but_not_line_ends ... ok
+test ops::tests::newline_keeps_indentation ... ok
+test ops::tests::removing_duplicate_lines_sorts_and_ignores_case ... ok
+test ops::tests::undo_history_survives_saving ... ok
+test ops::tests::moving_respects_characters_words_and_line_endings ... ok
+test ops::tests::several_carets_edit_together ... ok
+test ops::tests::typing_is_one_undo_step_until_the_cursor_moves ... ok
+test ops::tests::random_column_edits_match_a_grid ... ok
+test search::tests::next_occurrence ... ok
+test ops::tests::vertical_moves_remember_the_column ... ok
+test selection::tests::offsets_follow_edits ... ok
+test selection::tests::overlapping_carets_merge ... ok
+test settings::tests::defaults_match_the_plan ... ok
+test search::tests::options ... ok
+test diff::tests::hunks_cover_exactly_what_differs ... ok
+test stats::tests::counts_are_those_of_wc ... ok
+test diff::tests::copying_lines_makes_texts_equal ... ok
+test encoding::tests::every_choice_round_trips ... ok
+test text::tests::uncached_blocks_load_in_the_background ... ok
+test wrap::tests::breaks_at_spaces_or_inside_long_words ... ok
+test wrap::tests::stepping_is_reversible ... ok
+test stats::tests::characters_may_be_split_between_pieces ... ok
+test ops::tests::random_operations_undo_and_redo_exactly ... ok
+test wrap::tests::very_long_lines_need_no_full_scan ... ok
+test wrap::tests::vertical_movement_through_wrapped_rows ... ok
+test search::tests::results_and_cancelling ... ok
+test text::tests::typing_and_block_edits_stay_compact ... ok
+test ops::tests::a_million_line_column_edit_is_quick ... ok
+test diff::tests::large_and_unrelated_texts_end_soon ... ok
+test search::tests::replacing ... ok
+test search::tests::same_as_searching_everything_at_once ... ok
+test search::tests::folders ... ok
+test text::tests::random_edits_match_a_plain_vector ... ok
+
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+
+     Running tests/files.rs (target/debug/deps/files-27ea82a5bd602282)
+
+running 18 tests
+test full_disk ... ignored, helper of a_full_disk
+test autosave_exclusions ... ok
+test save_forever ... ignored, helper of a_crash_while_saving
+test a_full_disk_keeps_the_old_file ... ok
+test only_one_copy_holds_the_lock ... ok
+test unencodable_text_leaves_the_file_alone ... ok
+test changes_by_other_programs_are_never_overwritten ... ok
+test write_protected_files_stay_protected ... ok
+test settings_survive_upgrades_and_damage ... ok
+test saving_through_a_symlink_keeps_links_and_attributes ... ok
+test large_file_without_snapshots ... ok
+test hard_links_and_locked_folders_are_written_in_place ... ok
+test recovery_restores_edits_and_notices_damage ... ok
+test large_utf16_files_are_converted ... ok
+test backups_are_kept_within_limits ... ok
+test large_file_with_snapshots ... ok
+test changes_right_after_saving_are_noticed ... ok
+test a_crash_while_saving_leaves_a_complete_file ... ok
+
+test result: ok. 16 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 8.08s
+
+     Running unittests src/lib.rs (target/debug/deps/editor_markup-1ffa6c4c8943afad)
+
+running 4 tests
+test tests::headings_can_be_linked_to ... ok
+test tests::html ... ok
+test tests::markdown ... ok
+test tests::hostile_input_is_survived ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running unittests src/lib.rs (target/debug/deps/editor_syntax-35bf2d55e8e37d89)
+
+running 13 tests
+test tests::speed ... ignored, measurement
+test tests::detection ... ok
+test tests::cql_uses_the_sql_colours ... ok
+test tests::rust ... ok
+test tests::python ... ok
+test tests::c_family ... ok
+test tests::shell ... ok
+test tests::data_formats ... ok
+test tests::markup ... ok
+test tests::all_languages_compile ... ok
+test tests::javascript_and_typescript ... ok
+test tests::random_input ... ok
+test tests::tokens_end_between_characters ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/main.rs (target/debug/deps/riskcheck-4d91d36fc5ebc339)
+
+running 3 tests
+test doc::tests::without_snapshot_changes_are_detected ... ok
+test doc::tests::snapshot_is_immune_to_overwrite_and_truncate ... ok
+test doc::tests::every_line_matches_and_cache_stays_capped ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+   Doc-tests editor_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests editor_markup
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests editor_syntax
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+== Release build
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling target-lexicon v0.13.5
+   Compiling smallvec v1.16.7
+   Compiling serde_spanned v1.1.3
+   Compiling heck v0.5.0
+   Compiling version-compare v0.2.2
+   Compiling pkg-config v0.3.34
+   Compiling system-deps v9.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.192
+   Compiling quote v1.0.47
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling target-lexicon v0.13.5
+   Compiling serde_spanned v1.1.3
+   Compiling smallvec v1.16.7
+   Compiling heck v0.5.0
+   Compiling version-compare v0.2.2
+   Compiling pkg-config v0.3.34
+   Compiling system-deps v9.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.192
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.4
+   Compiling memchr v2.8.4
+   Compiling bitflags v2.13.2
+   Compiling serde_core v1.0.230
+   Compiling serde_core v1.0.230
+   Compiling futures-core v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling slab v0.4.12
+   Compiling futures-core v0.3.34
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling siphasher v1.0.5
+   Compiling futures-channel v0.3.34
+   Compiling pin-project-lite v0.2.19
+   Compiling fastrand v2.5.0
+   Compiling siphasher v1.0.5
+   Compiling futures-channel v0.3.34
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling fastrand v2.5.0
+   Compiling phf_shared v0.14.0
+   Compiling scopeguard v1.2.0
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling parking_lot_core v0.9.12
+   Compiling phf_shared v0.14.0
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling new_debug_unreachable v1.0.6
+   Compiling parking_lot_core v0.9.12
+   Compiling futures-io v0.3.34
+   Compiling precomputed-hash v0.1.1
+   Compiling phf_generator v0.14.0
+   Compiling lock_api v0.4.14
+   Compiling autocfg v1.5.2
+   Compiling rustversion v1.0.23
+   Compiling new_debug_unreachable v1.0.6
+   Compiling cfg-expr v0.20.11
+   Compiling cfg-expr v0.20.11
+   Compiling futures-io v0.3.34
+   Compiling precomputed-hash v0.1.1
+   Compiling phf_generator v0.14.0
+   Compiling phf_codegen v0.14.0
+   Compiling rustversion v1.0.23
+   Compiling autocfg v1.5.2
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling aho-corasick v1.1.5
+   Compiling hashbrown v0.17.2
+   Compiling aho-corasick v1.1.5
+   Compiling syn v3.0.10
+   Compiling phf_codegen v0.14.0
+   Compiling string_cache_codegen v0.11.2
+   Compiling phf v0.14.0
+   Compiling tendril v0.5.1
+   Compiling phf v0.14.0
+   Compiling log v0.4.35
+   Compiling tendril v0.5.1
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling memoffset v0.9.1
+   Compiling syn v3.0.10
+   Compiling string_cache_codegen v0.11.2
+   Compiling regex-syntax v0.8.12
+   Compiling log v0.4.35
+   Compiling memoffset v0.9.1
+   Compiling regex-syntax v0.8.12
+   Compiling indexmap v2.15.0
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling web_atoms v0.3.0
+   Compiling parking_lot v0.12.5
+   Compiling pulldown-cmark v0.13.6
+   Compiling indexmap v2.15.0
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling rustix v1.1.7
+   Compiling pulldown-cmark v0.13.6
+   Compiling web_atoms v0.3.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling parking_lot v0.12.5
+   Compiling rustix v1.1.7
+   Compiling field-offset v0.3.7
+   Compiling encoding_rs v0.8.44
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling core_detect v1.0.0
+   Compiling unicase v2.10.0
+   Compiling field-offset v0.3.7
+   Compiling linux-raw-sys v0.12.1
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling system-deps v7.0.8
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling toml_edit v0.25.22+spec-1.1.0
+   Compiling encoding_rs v0.8.44
+   Compiling simdutf8 v0.1.5
+   Compiling toml_edit v0.25.22+spec-1.1.0
+   Compiling pulldown-cmark-escape v0.11.0
+   Compiling unicase v2.10.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling core_detect v1.0.0
+   Compiling system-deps v7.0.8
+   Compiling simdutf8 v0.1.5
+   Compiling unicode-width v0.2.3
+   Compiling unicode-width v0.2.3
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+   Compiling proc-macro-crate v3.5.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling libadwaita-sys v0.9.2
+   Compiling glib-sys v0.22.11
+   Compiling libadwaita-sys v0.9.2
+   Compiling gobject-sys v0.22.9
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+   Compiling gio-sys v0.22.11
+   Compiling glib-sys v0.22.11
+   Compiling gobject-sys v0.22.9
+   Compiling gio-sys v0.22.11
+   Compiling cairo-sys-rs v0.22.9
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling pango-sys v0.22.11
+   Compiling cairo-sys-rs v0.22.9
+   Compiling gdk4-sys v0.11.5
+   Compiling pango-sys v0.22.11
+   Compiling graphene-sys v0.22.9
+   Compiling gdk-pixbuf-sys v0.22.9
+   Compiling gdk4-sys v0.11.5
+   Compiling gsk4-sys v0.11.5
+   Compiling graphene-sys v0.22.9
+   Compiling gtk4-sys v0.11.5
+   Compiling gsk4-sys v0.11.5
+   Compiling gtk4-sys v0.11.5
+   Compiling regex-automata v0.4.19
+   Compiling regex-automata v0.4.19
+   Compiling glib-unix-sys v0.22.9
+   Compiling glib-unix-sys v0.22.9
+   Compiling futures-macro v0.3.34
+   Compiling glib-macros v0.22.11
+   Compiling serde_derive v1.0.230
+   Compiling gtk4-macros v0.11.5
+   Compiling futures-macro v0.3.34
+   Compiling glib-macros v0.22.11
+   Compiling serde_derive v1.0.230
+   Compiling gtk4-macros v0.11.5
+   Compiling futures-util v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling regex v1.13.2
+   Compiling bstr v1.14.0
+   Compiling regex v1.13.2
+   Compiling bstr v1.14.0
+   Compiling futures-executor v0.3.34
+   Compiling string_cache v0.11.0
+   Compiling editor-syntax v0.0.0 (/home/oramad/claude_projects/rusted/crates/syntax)
+   Compiling glib v0.22.11
+   Compiling string_cache v0.11.0
+   Compiling editor-syntax v0.0.0 (/home/oramad/claude_projects/rusted/crates/syntax)
+   Compiling editor-core v0.0.0 (/home/oramad/claude_projects/rusted/crates/core)
+   Compiling editor-core v0.0.0 (/home/oramad/claude_projects/rusted/crates/core)
+   Compiling futures-executor v0.3.34
+   Compiling markup5ever v0.40.0
+   Compiling glib v0.22.11
+   Compiling html5ever v0.40.1
+   Compiling xml5ever v0.40.0
+   Compiling markup5ever v0.40.0
+   Compiling xml5ever v0.40.0
+   Compiling html5ever v0.40.1
+   Compiling markup5ever_rcdom v0.40.1+unofficial
+   Compiling editor-markup v0.0.0 (/home/oramad/claude_projects/rusted/crates/markup)
+   Compiling markup5ever_rcdom v0.40.1+unofficial
+   Compiling editor-markup v0.0.0 (/home/oramad/claude_projects/rusted/crates/markup)
+   Compiling gio v0.22.11
+   Compiling cairo-rs v0.22.11
+   Compiling graphene-rs v0.22.8
+   Compiling glib-unix v0.22.8
+   Compiling gio v0.22.11
+   Compiling cairo-rs v0.22.11
+   Compiling graphene-rs v0.22.8
+   Compiling glib-unix v0.22.8
+   Compiling pango v0.22.9
+   Compiling gdk-pixbuf v0.22.11
+   Compiling gdk-pixbuf v0.22.11
+   Compiling pango v0.22.9
+   Compiling gdk4 v0.11.5
+   Compiling gdk4 v0.11.5
+   Compiling gsk4 v0.11.5
+   Compiling gsk4 v0.11.5
+   Compiling gtk4 v0.11.5
+   Compiling gtk4 v0.11.5
+   Compiling libadwaita v0.9.2
+   Compiling libadwaita v0.9.2
+    Finished `release` profile [optimized] target(s) in 1m 39s
+    Finished `release` profile [optimized] target(s) in 1m 42s
+
+== UI tests
+ok mouse
+ok session_restore
+ok typing
+ok opened_once
+ok quit_protects
+ok undone_changes
+ok no_change_is_lost
+ok saving
+   memory with an 86 MB file edited and saved: 53 MB
+ok large_file
+ok save_as
+ok themes
+ok colours
+ok big_code
+ok dialogs
+ok next_occurrence
+ok finding
+ok drag_and_drop
+ok folder_search
+ok input_method
+ok letter_case
+ok line_cleanup
+ok overwrite_mode
+ok hidden_characters
+ok shortcuts
+ok menu_entry
+ok fill_lines
+ok properties
+ok menus
+ok about_at_start
+ok preview_links
+ok preview
+ok split_wide
+ok compare_files
+ok split_view
+ok compare_three
+ok high_contrast
+   three files, one shown: 16.2 MB, all shown: 16.3 MB
+   MB: 17.0 17.0 17.1 17.1 17.2
+ok split_memory
+   0.7 MB of Markdown took 3330 ms of work
+   memory with all previews open: 125 MB
+   after 20, 40, 60, 80 and 100 previews: 125.2, 125.2, 125.2, 125.2, 125.2 MB
+ok preview_html
+ok moving_dialogs
+   16.7 MB, after opening and closing 80 tabs 16.8 MB
+ok leaks
+
+== UI tests on a clean Rocky Linux 10
+Rocky Linux 10.3 (Red Quartz), gtk4-4.16.7-6.el10_3.x86_64 libadwaita-1.6.10-1.el10.x86_64
+Rust Editor (rusted) 1.0.0 25-DEC-2026
+ok mouse
+ok session_restore
+ok typing
+ok opened_once
+ok quit_protects
+ok undone_changes
+ok no_change_is_lost
+   memory with an 86 MB file edited and saved: 54 MB
+ok large_file
+ok save_as
+ok themes
+ok colours
+ok saving
+ok big_code
+ok next_occurrence
+ok dialogs
+ok finding
+ok drag_and_drop
+ok input_method
+ok folder_search
+ok letter_case
+ok line_cleanup
+ok overwrite_mode
+ok hidden_characters
+ok shortcuts
+ok menu_entry
+ok fill_lines
+ok properties
+ok menus
+ok about_at_start
+ok preview_links
+ok preview
+ok split_wide
+ok compare_files
+ok split_view
+ok compare_three
+   three files, one shown: 15.8 MB, all shown: 15.9 MB
+   MB: 16.5 16.6 16.6 16.7 16.8
+ok split_memory
+ok high_contrast
+   16.3 MB, after opening and closing 80 tabs 16.4 MB
+ok leaks
+   0.7 MB of Markdown took 4330 ms of work
+   memory with all previews open: 124 MB
+   after 20, 40, 60, 80 and 100 previews: 124.6, 124.6, 124.6, 124.6, 124.6 MB
+ok preview_html
+ok moving_dialogs
+
+== Renaming the app
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+   Compiling editor-app v0.0.0 (/home/oramad/claude_projects/rusted/crates/app)
+    Finished `release` profile [optimized] target(s) in 36.60s
+    Finished `release` profile [optimized] target(s) in 38.74s
+
+Built without running the tests. The files are:
+  /tmp/tmp.AqjK0qG8LQ/out/README.txt
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-arch-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-arch-x86_64.tar.gz.sha256
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-debian13-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-debian13-x86_64.tar.gz.sha256
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-fedora-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-fedora-x86_64.tar.gz.sha256
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-opensuse16-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-opensuse16-x86_64.tar.gz.sha256
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-rocky10-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-rocky10-x86_64.tar.gz.sha256
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-ubuntu26.04-x86_64.tar.gz
+  /tmp/tmp.AqjK0qG8LQ/out/renamed-app-9.8.7-ubuntu26.04-x86_64.tar.gz.sha256
+
+Start the app on this computer:  /tmp/tmp.AqjK0qG8LQ/out/renamed-app
+Give to others:  the .tar.gz named after their system, with its .sha256
+PASS: rename and validation
+
+== Archives
+
+== Start script
+ok Rocky 10
+ok Fedora 43
+ok Fedora 40
+ok Debian 13
+ok Debian 12
+ok Ubuntu 26.04
+ok Ubuntu 24.04
+ok Mint 22.1
+ok Leap 16.0
+ok Tumbleweed
+ok Arch
+ok unknown system
+ok ARM
+ok old processor
+ok incomplete archive
+ok starts here, also through a link
+ok server without a desktop
+ok no desktop
+
+== Archives on their systems
+ok rocky10: Rust Editor (rusted) 1.0.0 25-DEC-2026
+ok fedora: Rust Editor (rusted) 1.0.0 25-DEC-2026, window after 0.2 s
+ok debian13: Rust Editor (rusted) 1.0.0 25-DEC-2026, window after 1.5 s
+ok ubuntu26.04: Rust Editor (rusted) 1.0.0 25-DEC-2026, window after 0.7 s
+ok opensuse16: Rust Editor (rusted) 1.0.0 25-DEC-2026, window after 0.2 s
+ok arch: Rust Editor (rusted) 1.0.0 25-DEC-2026, window after 0.2 s
+
+== Remove the test builds
+
+Everything passed. The files are:
+  /home/oramad/claude_projects/rusted/dist/README.txt
+  /home/oramad/claude_projects/rusted/dist/rusted
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-arch-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-arch-x86_64.tar.gz.sha256
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-debian13-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-debian13-x86_64.tar.gz.sha256
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-fedora-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-fedora-x86_64.tar.gz.sha256
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-opensuse16-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-opensuse16-x86_64.tar.gz.sha256
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-rocky10-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-rocky10-x86_64.tar.gz.sha256
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-ubuntu26.04-x86_64.tar.gz
+  /home/oramad/claude_projects/rusted/dist/rusted-1.0.0-ubuntu26.04-x86_64.tar.gz.sha256
+
+Start the app on this computer:  /home/oramad/claude_projects/rusted/dist/rusted
+Give to others:  the .tar.gz named after their system, with its .sha256
+
+Build started:  Sunday, 27 December 2026, 09:14:35 EST
+Build ended:    Sunday, 27 December 2026, 09:29:48 EST
+Time taken:     15 min 13 s
+Result:         succeeded
