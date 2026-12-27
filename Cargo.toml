@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/syntax", "crates/markup", "crates/app", "crates/riskcheck"]
+
+[workspace.package]
+# The visible app version comes from app.properties, not from here.
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# Same optimisation, but with symbols, for perf/valgrind/sysprof.
+[profile.profiling]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"
+
+# Light optimisation keeps the randomised tests fast.
+[profile.dev]
+opt-level = 1
