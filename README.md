@@ -3,10 +3,7 @@
 A fast text editor for Linux. It starts in about 0.1 seconds, opens a 1 GB file with about
 20 MB of memory, and takes care not to lose your text.
 
-![About App](docs/images/about2.png)
-
-This is the short version. The [complete guide](docs/rusted-app-details.md) explains everything,
-with pictures.
+<p><img src="https://github.com/sarma1807/rusted/blob/main/docs/images/about2.png" alt="The About window" width="300"></p>
 
 ## Start
 
