@@ -2,7 +2,7 @@
 
 # Rust Editor: the complete guide
 
-**Everything rustED can do, and how to do it.** For version 1.0.0.
+**Everything rustED can do, and how to do it.**
 
 Rust Editor is a fast text editor for Linux. It starts in a blink, opens files of
 several gigabytes, and takes great care never to lose your text.

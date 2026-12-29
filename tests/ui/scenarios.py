@@ -675,25 +675,36 @@ def about_at_start(t):
         t.wait(shown, 5, "no About window at the start")
         return time.time()
 
-    def click():
-        x, y = json.loads(json.loads(t.js(
+    def middle():
+        return json.loads(json.loads(t.js(
             "let r = global.get_window_actors().map(a => a.meta_window)"
             ".find(w => (w.title || '').startsWith('About ')).get_frame_rect();"
             "JSON.stringify([r.x + r.width / 2, r.y + r.height / 2])")))
-        t.click(x, y)
+
+    def click():
+        t.click(*middle())
+
+    def centered():
+        """In the middle of the screen below the top bar, wherever the main window is."""
+        x, y = middle()
+        assert abs(x - session.WIDTH / 2) < 3 and abs(y - (session.HEIGHT + 32) / 2) < 3, f"About is at {x}, {y}"
 
     seen = start()
     session.pause(0.5)
     t.shot("about-at-start")
+    centered()
     t.wait(lambda: not shown(), 3, "the About window stays")
     assert 2.5 < time.time() - seen < 4, f"closed after {time.time() - seen:.1f} s"
     session.pause(0.3)
     t.type("A")  # the focus is back in the text
     t.settle(p, "Atext\n")
-    # Opened as a command, it stays.
+    # Opened as a command, it stays. The main window is partly off the screen.
+    t.js("global.get_window_actors().forEach(a => a.meta_window.move_frame(true, 700, 500))")
+    session.pause(0.3)
     t.key("F1")
     t.wait(shown, 5, "no About window from the command")
     session.pause(5)
+    centered()
     assert shown(), "the About window from the command closed by itself"
     t.key("Escape")
     t.wait(lambda: not shown(), 5)
@@ -739,6 +750,37 @@ def about_at_start(t):
     for _ in range(20):
         assert not shown(), "the About window is shown although it is switched off"
         session.pause(0.1)
+
+
+def about_placement(t):
+    """In the middle of the screen, whatever the size and place of the main window."""
+    t.settings("about_at_start = true\n")
+    p = t.file("a.txt", "text\n")
+    os.makedirs(t.data, exist_ok=True)
+    find = ("let all = global.get_window_actors().map(a => a.meta_window);"
+            "let about = all.find(w => (w.title || '').startsWith('About '));")
+    shown = lambda: t.js(find + "!!about && about.get_frame_rect().width > 0") == "true"
+    # Not even if the desktop is set to put new windows elsewhere.
+    for center, width, height, maximized in ((True, 400, 300, "false"), (False, 400, 300, "false"),
+                                             (False, 1000, 700, "true"), (False, 3000, 2000, "false")):
+        what = f"window {width}x{height}, maximized {maximized}, centering {center}"
+        t.js("new (imports.gi.Gio.Settings)({schema_id: 'org.gnome.mutter'})"
+             f".set_boolean('center-new-windows', {str(center).lower()})")
+        with open(t.data + "/session.toml", "w") as f:
+            f.write(f"format_version = 1\nwidth = {width}\nheight = {height}\nmaximized = {maximized}\n")
+        t.app = subprocess.Popen([APP, p], stdout=open(t.home + "/app.log", "a"), stderr=subprocess.STDOUT)
+        t.wait(shown, 5, "no About window: " + what)
+        session.pause(0.4)
+        x, y, w, h, attached = json.loads(json.loads(t.js(
+            find + "let r = about.get_frame_rect();"
+            "JSON.stringify([r.x, r.y, r.width, r.height, !!about.get_transient_for()])")))
+        assert abs(x + w / 2 - session.WIDTH / 2) < 3 and abs(y + h / 2 - (session.HEIGHT + 32) / 2) < 3, \
+            f"About is at {x}, {y}, {w}x{h}: {what}"
+        assert attached, "About does not belong to the main window: " + what
+        t.key("Escape")
+        t.wait(lambda: not shown(), 5, "About is still open: " + what)
+        session.pause(0.3)
+        t.quit()
 
 
 def shortcuts(t):
@@ -1855,7 +1897,7 @@ def bench(t):
     assert not slow, "over 16 ms: " + ", ".join(slow)
 
 
-ALL = [typing, mouse, saving, session_restore, opened_once, no_change_is_lost, undone_changes, quit_protects, save_as, large_file, dialogs, themes, colours, big_code, finding, next_occurrence, folder_search, drag_and_drop, input_method, letter_case, overwrite_mode, line_cleanup, hidden_characters, menus, about_at_start, shortcuts, menu_entry, fill_lines, properties, preview, preview_links, preview_html, split_view, split_wide, split_memory, compare_files, compare_three, moving_dialogs, high_contrast, leaks]
+ALL = [typing, mouse, saving, session_restore, opened_once, no_change_is_lost, undone_changes, quit_protects, save_as, large_file, dialogs, themes, colours, big_code, finding, next_occurrence, folder_search, drag_and_drop, input_method, letter_case, overwrite_mode, line_cleanup, hidden_characters, menus, about_at_start, about_placement, shortcuts, menu_entry, fill_lines, properties, preview, preview_links, preview_html, split_view, split_wide, split_memory, compare_files, compare_three, moving_dialogs, high_contrast, leaks]
 
 if __name__ == "__main__":
     session.isolated(os.path.abspath(__file__))

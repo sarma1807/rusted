@@ -23,6 +23,11 @@ APP_PROPERTIES="$tmp/app.properties" OUT_DIR="$tmp/out" WORK_DIR="$tmp/work" \
 got="$("$tmp/out/renamed-app" --version)"
 want="Renamed Test App (renamed-app) 9.8.7 28-FEB-2030"
 [[ "$got" == "$want" ]] || { echo "FAIL: --version printed: $got" >&2; exit 1; }
+# The archives are named after the version, too.
+for archive in "$tmp"/out/*.tar.gz; do
+    [[ "$(basename "$archive")" == renamed-app-9.8.7-*-x86_64.tar.gz ]] ||
+        { echo "FAIL: wrong archive name: $archive" >&2; exit 1; }
+done
 if grep -qaF "$old_id" "$tmp/out/renamed-app"; then
     echo "FAIL: old APP_ID is still in the executable" >&2; exit 1
 fi

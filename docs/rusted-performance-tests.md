@@ -1,6 +1,6 @@
 # Test and performance results of rustED
 
-What was tested in version 1.0.0, how it went, and how fast and small the app is.
+What was tested, how it went, and how fast and small the app is.
 All numbers were measured on **26 December 2026**.
 
 ## Summary
@@ -42,7 +42,7 @@ All numbers were measured on **26 December 2026**.
 
 | | |
 |---|---|
-| App | Rust Editor 1.0.0, the finished app as it is released |
+| App | Rust Editor, the finished app as it is released |
 | Processor | Intel Core i5-11500 |
 | Memory | 62 GB |
 | Graphics card | NVIDIA GeForce RTX 3060 |

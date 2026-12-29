@@ -134,23 +134,23 @@ Everything is in the folder `dist/` inside the project:
 
 ```text
 dist/
-├── rusted                                        the app, for this computer
-├── README.txt                                    short instructions for users
-├── rusted-1.0.0-rocky10-x86_64.tar.gz            Rocky Linux, AlmaLinux and RHEL 10
-├── rusted-1.0.0-rocky10-x86_64.tar.gz.sha256
-├── rusted-1.0.0-fedora-x86_64.tar.gz             Fedora 41 or later
-├── rusted-1.0.0-fedora-x86_64.tar.gz.sha256
-├── rusted-1.0.0-debian13-x86_64.tar.gz           Debian 13 or later
-├── rusted-1.0.0-debian13-x86_64.tar.gz.sha256
-├── rusted-1.0.0-ubuntu26.04-x86_64.tar.gz        Ubuntu 26.04 or later
-├── rusted-1.0.0-ubuntu26.04-x86_64.tar.gz.sha256
-├── rusted-1.0.0-opensuse16-x86_64.tar.gz         openSUSE Leap 16 or later
-├── rusted-1.0.0-opensuse16-x86_64.tar.gz.sha256
-├── rusted-1.0.0-arch-x86_64.tar.gz               Arch Linux
-└── rusted-1.0.0-arch-x86_64.tar.gz.sha256
+├── rusted                                            the app, for this computer
+├── README.txt                                        short instructions for users
+├── rusted-<version>-rocky10-x86_64.tar.gz            Rocky Linux, AlmaLinux and RHEL 10
+├── rusted-<version>-rocky10-x86_64.tar.gz.sha256
+├── rusted-<version>-fedora-x86_64.tar.gz             Fedora 41 or later
+├── rusted-<version>-fedora-x86_64.tar.gz.sha256
+├── rusted-<version>-debian13-x86_64.tar.gz           Debian 13 or later
+├── rusted-<version>-debian13-x86_64.tar.gz.sha256
+├── rusted-<version>-ubuntu26.04-x86_64.tar.gz        Ubuntu 26.04 or later
+├── rusted-<version>-ubuntu26.04-x86_64.tar.gz.sha256
+├── rusted-<version>-opensuse16-x86_64.tar.gz         openSUSE Leap 16 or later
+├── rusted-<version>-opensuse16-x86_64.tar.gz.sha256
+├── rusted-<version>-arch-x86_64.tar.gz               Arch Linux
+└── rusted-<version>-arch-x86_64.tar.gz.sha256
 ```
 
-`rusted` and `1.0.0` are the name and version in `app.properties`.
+`rusted` is `APP_COMPILE_NAME` and `<version>` is `APP_VERSION` in `app.properties`.
 
 | File | What it is | Size |
 |---|---|---|
@@ -196,7 +196,7 @@ You can see the difference with `file`:
 $ file dist/rusted
 dist/rusted: ELF 64-bit LSB pie executable, x86-64, … dynamically linked, … stripped
 
-$ mkdir /tmp/try && tar -xzf dist/rusted-1.0.0-rocky10-x86_64.tar.gz -C /tmp/try
+$ mkdir /tmp/try && tar -xzf dist/rusted-*-rocky10-x86_64.tar.gz -C /tmp/try
 $ file /tmp/try/rusted /tmp/try/rusted.bin
 /tmp/try/rusted:     POSIX shell script, ASCII text executable
 /tmp/try/rusted.bin: ELF 64-bit LSB pie executable, x86-64, … dynamically linked, … stripped
@@ -219,7 +219,7 @@ installation and no `app.properties`.
 
 ```console
 $ dist/rusted --version
-Rust Editor (rusted) 1.0.0 25-DEC-2026
+Rust Editor (rusted) <version> <version date>
 ```
 
 This shows the name, version and date from `app.properties`. The date is not the
@@ -248,7 +248,7 @@ can stay:
 
 ```bash
 mkdir -p ~/apps/rusted
-tar -xzf dist/rusted-1.0.0-rocky10-x86_64.tar.gz -C ~/apps/rusted
+tar -xzf dist/rusted-*-rocky10-x86_64.tar.gz -C ~/apps/rusted
 ~/apps/rusted/rusted
 ```
 
@@ -268,8 +268,8 @@ Edit `app.properties` and build again:
 |---|---|---|
 | `APP_COMPILE_NAME` | `rusted` | Names of the executable and archives |
 | `APP_DISPLAY_NAME` | `Rust Editor` | Window title, About window and app menu |
-| `APP_VERSION` | `1.0.0` | Version, also in the names of the archives |
-| `APP_VERSION_DATE` | `25-DEC-2026` | Date in the About window |
+| `APP_VERSION` | `MAJOR.MINOR.PATCH` | Version, also in the names of the archives |
+| `APP_VERSION_DATE` | `DD-MON-YYYY` | Date in the About window |
 | `APP_AUTHOR` | `oramad` | Author in the About window |
 | `APP_URL` | `https://github.com/Sarma1807/rusted` | Web address in the About window |
 | `APP_ID` | `com.oramad.rustED` | Folders with the user's settings and unsaved files |
