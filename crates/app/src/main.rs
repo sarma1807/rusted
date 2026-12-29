@@ -144,7 +144,7 @@ pub fn show_about(window: &Rc<Window>) -> adw::Dialog {
         .content_width(320)
         .child(&frame)
         .build();
-    window.show_dialog(&dialog);
+    window.show_dialog_centered(&dialog);
     dialog
 }
 

@@ -20,6 +20,33 @@ impl Window {
         dialog.present(None::<&gtk::Widget>);
     }
 
+    /// Like `show_dialog`, but in the middle of the screen, wherever the main
+    /// window is. Only the desktop can place windows: it puts a dialog next to
+    /// its parent, but a modal one without a parent in the middle. So this one
+    /// gets its parent only when it is on the screen.
+    pub fn show_dialog_centered(self: &Rc<Self>, dialog: &adw::Dialog) {
+        let below = self.top_window();
+        self.prepare(dialog);
+        // Runs after the handler in `prepare`, and before the window is shown.
+        dialog.connect_root_notify(move |dialog| {
+            let Some(window) = window_of(dialog) else { return };
+            window.set_transient_for(None::<&gtk::Window>);
+            window.set_modal(true);
+            let below = below.downgrade();
+            window.connect_realize(move |window| {
+                let Some(surface) = window.surface() else { return };
+                let (window, below) = (window.downgrade(), below.clone());
+                surface.connect_enter_monitor(move |_, _| {
+                    if let Some(window) = window.upgrade().filter(|w| w.is_modal()) {
+                        window.set_modal(false);
+                        window.set_transient_for(below.upgrade().as_ref());
+                    }
+                });
+            });
+        });
+        dialog.present(None::<&gtk::Widget>);
+    }
+
     /// Shows a question and waits for the answer.
     pub async fn ask(self: &Rc<Self>, dialog: &adw::AlertDialog) -> glib::GString {
         self.prepare(dialog.upcast_ref());
